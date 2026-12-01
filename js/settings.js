@@ -31,7 +31,6 @@ function renderThemes() {
       el("span", { class: "tn" }, el("b", { text: t.name }), el("small", { text: t.layout === "board" ? "보드에 손글씨" : "나무에 장식" })),
     )
   ));
-  $("#previewTheme").href = pageUrl("tree.html", { demo: 1, theme: data.theme });
 }
 
 function fill() {

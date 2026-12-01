@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.google.com https://www.recaptcha.net; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>복걸어줘 2027 · 새해 소원나무</title>
+  <meta name="description" content="2027년 새해, 친구들이 내 소원나무에 손글씨로 복을 걸어줘요." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Gaegu:wght@700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="dawn">
+  <div class="sky" aria-hidden="true"><div class="sun"></div><div id="snow" class="snow"></div></div>
+
+  <main class="home">
+    <p class="countdown" id="countdown"></p>
+    <h1 class="logo">복걸어줘<span>2027</span></h1>
+    <p class="lead">내 소원나무를 만들고 링크를 보내면<br />친구들이 <b>손글씨</b>로 새해 복을 걸어줘요 🧧</p>
+
+    <div class="hero-tree" aria-hidden="true">🌳<span>🧧</span><span>🐑</span><span>🍊</span></div>
+
+    <section class="card" id="boxLogin" hidden>
+      <button class="btn primary big" id="btnLogin">
+        <span class="g-icon" aria-hidden="true">G</span> Google로 시작하기
+      </button>
+      <p class="hint">비밀번호를 따로 저장하지 않아요. 메일 주소는 다른 사람에게 보이지 않아요.</p>
+    </section>
+
+    <section class="card" id="boxCreate" hidden>
+      <h2>내 소원나무 만들기</h2>
+      <label class="field">닉네임
+        <input id="newNick" maxlength="12" placeholder="나무에 보일 이름 (최대 12자)" autocomplete="off" />
+      </label>
+      <div class="field">프로필
+        <div class="avatar-grid" id="newAvatar"></div>
+      </div>
+      <button class="btn primary big" id="btnCreate">나무 심기 🌱</button>
+      <button class="btn ghost small" data-action="logout">다른 계정으로 로그인</button>
+    </section>
+
+    <section class="card" id="boxMine" hidden>
+      <p class="hello" id="hello"></p>
+      <a class="btn primary big" id="linkMine" href="#">내 소원나무 보러 가기</a>
+      <div class="row">
+        <a class="btn ghost" href="settings.html">⚙ 설정</a>
+        <button class="btn ghost" data-action="logout">로그아웃</button>
+      </div>
+    </section>
+
+    <section class="card warn" id="boxSetup" hidden>
+      <h2>설정이 필요해요</h2>
+      <p><code>js/config.js</code>에 Firebase 설정값을 넣어 주세요.</p>
+      <a class="btn ghost" href="tree.html?demo=1">데모 화면 보기</a>
+    </section>
+
+    <footer class="foot">
+      <a href="tree.html?demo=1">데모 보기</a> · 편지는 기본으로 2027년 1월 1일 0시에 열려요
+    </footer>
+  </main>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

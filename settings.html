@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.google.com https://www.recaptcha.net; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex" />
+  <title>설정 · 복걸어줘 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Gaegu:wght@700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="dawn">
+  <div class="sky" aria-hidden="true"><div class="sun"></div></div>
+
+  <main class="settings">
+    <header class="settings-head">
+      <a class="icon-btn" id="back" href="index.html" aria-label="뒤로">←</a>
+      <h1>설정</h1>
+    </header>
+
+    <p class="center" id="loading">불러오는 중…</p>
+
+    <form id="form" hidden>
+      <section class="card">
+        <h2>👤 프로필</h2>
+        <label class="field">닉네임
+          <input id="nickname" maxlength="12" required autocomplete="off" />
+        </label>
+        <div class="field">프로필 그림
+          <div class="avatar-grid" id="avatars"></div>
+        </div>
+        <label class="field">한 줄 소개 <small>(선택, 40자)</small>
+          <input id="bio" maxlength="40" placeholder="예) 2027년엔 운동 꼭 할 거야!" autocomplete="off" />
+        </label>
+        <div class="field">테마
+          <div class="theme-grid" id="themes"></div>
+          <a class="btn ghost small preview" id="previewTheme" href="#" target="_blank" rel="noopener">👀 이 테마 미리보기</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🔐 공개 범위 · 보안</h2>
+        <div class="field">편지 읽기
+          <div class="choice">
+            <label class="opt"><input type="radio" name="visibility" value="private" /> <span><b>나만 보기</b><small>로그인한 나만 편지 내용을 볼 수 있어요</small></span></label>
+            <label class="opt"><input type="radio" name="visibility" value="public" /> <span><b>모두 보기</b><small>링크를 가진 사람 누구나 편지를 볼 수 있어요</small></span></label>
+          </div>
+        </div>
+        <div class="field">복 걸기(작성)
+          <div class="choice">
+            <label class="opt"><input type="radio" name="writePolicy" value="anyone" /> <span><b>누구나</b><small>로그인 없이 쓸 수 있어요 (20초 간격 · 하루 30개 제한)</small></span></label>
+            <label class="opt"><input type="radio" name="writePolicy" value="signedIn" /> <span><b>로그인한 사람만</b><small>Google 로그인한 사람만 쓸 수 있어요</small></span></label>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="lock" />
+          <span><b>🎆 새해까지 잠그기</b><small>2027년 1월 1일 0시 전에는 나도 편지를 열 수 없어요</small></span>
+        </label>
+      </section>
+
+      <button class="btn primary big" id="btnSave" type="submit">저장하기</button>
+
+      <section class="card">
+        <h2>계정</h2>
+        <div class="row">
+          <a class="btn ghost" id="myTree" href="#">🌳 내 나무 보기</a>
+          <button class="btn ghost" type="button" id="btnLogout">로그아웃</button>
+        </div>
+      </section>
+
+      <section class="card danger">
+        <h2>⚠ 나무 삭제</h2>
+        <p class="hint">나무와 받은 편지가 모두 지워지고 되돌릴 수 없어요.</p>
+        <button class="btn danger" type="button" id="btnDelete">나무 삭제하기</button>
+      </section>
+    </form>
+  </main>
+
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

@@ -6,14 +6,12 @@ import {
 import { DrawPad } from "./draw.js";
 
 const params = new URLSearchParams(location.search);
-const DEMO = params.get("demo") === "1";
 const treeId = params.get("u");
 const layout = () => THEME_MAP[tree?.theme]?.layout || "tree";
 const perPage = () => (layout() === "board" ? 8 : 10);
 // 화이트보드·칠판은 편지지 대신 보드 위에 바로 씀
 const surface = () => (["whiteboard", "chalk"].includes(tree?.theme) ? tree.theme : null);
 const letterCache = new Map();
-let demoLetters = {};
 // 보드 위 메모 자리 (2열 × 4줄, %)
 const BOARD_SLOTS = [[27, 13], [73, 15], [26, 38], [72, 39], [28, 63], [73, 62], [27, 87], [72, 86]];
 const INKS = {
@@ -39,25 +37,12 @@ let me = null;
 wireModals();
 startCountdown($("#countdown"));
 
-const isOwner = () => !DEMO && fb && fb.isGoogleUser(me) && me.uid === treeId;
+const isOwner = () => fb && fb.isGoogleUser(me) && me.uid === treeId;
 const locked = () => tree?.lockUntilNewYear && !isNewYear();
 const canReadContent = () => !locked() && (isOwner() || tree.visibility === "public");
 
 // ── 시작 ───────────────────────────────────────────────
 async function init() {
-  if (DEMO) {
-    const th = THEME_MAP[params.get("theme")] ? params.get("theme") : "dawn";
-    const open = params.get("open") === "1" || THEME_MAP[th].layout === "board";
-    tree = { nickname: "도재민", avatar: "sheep", bio: "2027년에도 잘 부탁해!", theme: th, visibility: open ? "public" : "private", writePolicy: "anyone", lockUntilNewYear: !open };
-    const names = ["진이", "ㄹㅁ", "리코", "Ree Z", "앙버터", "민트초코", "수연", "하늘", "ㅈㅇ", "콩떡", "새벽", "단비"];
-    const msgs = ["리코야 사랑해 ♡", "새해 복 많이 받아!!", "2027년도 화이팅~♡", "항상 응원합니다!", "건강하고 행복하자 🍀", "올해는 꼭 같이 여행 가자", "떡국 먹고 한 살 더!", "늘 고마워 :)", "대박 나는 한 해 되길", "우리 자주 보자!", "소원 다 이뤄지길 ⭐", "해피 뉴 이어!"];
-    const ink = INKS[th] || INKS.whiteboard;
-    ornaments = names.map((n, i) => ({ id: "d" + i, nickname: n, item: ITEMS[i % ITEMS.length].id }));
-    demoLetters = Object.fromEntries(names.map((n, i) => ["d" + i, {
-      nickname: n, text: msgs[i], textColor: ink[hash("d" + i) % ink.length], paper: PAPERS[i % PAPERS.length].id, drawing: "",
-    }]));
-    return render();
-  }
   if (!treeId || !/^[A-Za-z0-9]{10,64}$/.test(treeId)) return notFound();
   try {
     fb = await import("./fb.js");
@@ -219,11 +204,8 @@ async function getLetter(id) {
   if (letterCache.has(id)) return letterCache.get(id);
   let d = null;
   try {
-    if (DEMO) d = demoLetters[id] || null;
-    else {
-      const snap = await fb.getDoc(fb.doc(fb.db, "trees", treeId, "letters", id));
-      d = snap.exists() ? snap.data() : null;
-    }
+    const snap = await fb.getDoc(fb.doc(fb.db, "trees", treeId, "letters", id));
+    d = snap.exists() ? snap.data() : null;
   } catch (e) {
     letterCache.set(id, null);
     throw e;
@@ -237,7 +219,7 @@ $("#next").addEventListener("click", () => { page++; renderOrnaments(); });
 function renderActions() {
   if (!tree) return;
   const box = $("#actions");
-  const shareUrl = DEMO ? location.href : pageUrl("tree.html", { u: treeId });
+  const shareUrl = pageUrl("tree.html", { u: treeId });
   if (isOwner()) {
     box.replaceChildren(
       el("button", { class: "btn light", text: "⚙ 설정", onclick: () => (location.href = "settings.html") }),
@@ -423,7 +405,7 @@ function buildComposer() {
 function openWrite() {
   if (!pad) buildComposer();
   const needLogin = tree.writePolicy === "signedIn" && !(fb && fb.isGoogleUser(me));
-  if (!DEMO && needLogin) return openModal("dlgLogin");
+  if (needLogin) return openModal("dlgLogin");
   $("#writeHint").textContent = tree.visibility === "private"
     ? "🔒 이 편지는 나무 주인만 읽을 수 있어요."
     : "🌐 공개 나무라서 링크를 가진 사람은 누구나 읽을 수 있어요.";
@@ -441,8 +423,6 @@ async function submit(e) {
   const drawing = pad.export(LIMITS.drawingChars);
   if (drawing === null) return toast("손글씨가 너무 복잡해요. 조금 지우고 다시 해 주세요.");
   if (!text && !drawing) return toast("글이나 손글씨를 남겨 주세요.");
-
-  if (DEMO) { closeModal("dlgWrite"); return toast("데모에서는 저장되지 않아요 🙂"); }
 
   setBusy(btn, true, "거는 중…");
   try {

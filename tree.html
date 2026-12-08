@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.google.com https://www.recaptcha.net; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>소원나무 · 복걸어줘 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Gaegu:wght@700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="dawn">
+  <div class="sky" aria-hidden="true"><div class="sun"></div><div id="snow" class="snow"></div></div>
+
+  <div class="app">
+    <header class="top">
+      <div class="title-row">
+        <span class="avatar" id="avatar">🐑</span>
+        <h1 class="tree-title"><b id="ownerNick">…</b><span>님의 소원나무</span></h1>
+        <a class="icon-btn" id="btnSettings" href="settings.html" hidden aria-label="설정">⚙</a>
+      </div>
+      <p class="bio" id="bio" hidden></p>
+      <p class="count">💌 <span id="count">0</span>개의 복이 걸렸어요!</p>
+      <div class="badges" id="badges"></div>
+      <p class="countdown small" id="countdown"></p>
+    </header>
+
+    <section class="stage" id="stage">
+      <svg class="tree-svg" viewBox="0 0 400 500" aria-hidden="true">
+        <defs>
+          <radialGradient id="leaf" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" class="l1" />
+            <stop offset="100%" class="l2" />
+          </radialGradient>
+          <linearGradient id="bark" x1="0" x2="1">
+            <stop offset="0%" stop-color="#7a4b2a" />
+            <stop offset="100%" stop-color="#a86b3c" />
+          </linearGradient>
+        </defs>
+        <!-- 산 -->
+        <path d="M0 420 L70 360 L120 395 L190 330 L260 390 L320 350 L400 410 L400 500 L0 500Z" class="mt" />
+        <path d="M0 450 Q100 420 200 445 T400 440 L400 500 L0 500Z" class="gd" />
+        <!-- 줄기 -->
+        <path d="M185 450 C188 400 182 360 170 330 L190 325 C200 350 205 300 200 290 L212 292 C210 320 215 350 226 326 L240 332 C222 365 216 405 220 450Z" fill="url(#bark)" />
+        <!-- 잎 -->
+        <g fill="url(#leaf)">
+          <circle cx="200" cy="120" r="78" />
+          <circle cx="120" cy="175" r="80" />
+          <circle cx="280" cy="175" r="80" />
+          <circle cx="200" cy="200" r="100" />
+          <circle cx="105" cy="260" r="68" />
+          <circle cx="295" cy="260" r="68" />
+          <circle cx="200" cy="275" r="80" />
+        </g>
+        <g class="blos">
+          <circle cx="150" cy="110" r="5" /><circle cx="245" cy="95" r="4" /><circle cx="90" cy="215" r="5" />
+          <circle cx="330" cy="210" r="5" /><circle cx="175" cy="300" r="4" /><circle cx="260" cy="315" r="5" />
+          <circle cx="215" cy="150" r="3" /><circle cx="130" cy="290" r="3" /><circle cx="315" cy="285" r="4" />
+          <circle cx="60" cy="250" r="3" /><circle cx="345" cy="160" r="3" /><circle cx="200" cy="240" r="3" />
+        </g>
+        <!-- 꼭대기 해 -->
+        <g class="top-sun"><circle cx="200" cy="40" r="26" fill="#ffcf4a" /><circle cx="200" cy="40" r="34" fill="#ffcf4a" opacity=".25" /></g>
+      </svg>
+      <div class="ornaments" id="ornaments"></div>
+      <div class="empty-note" id="emptyNote" hidden>아직 걸린 복이 없어요.<br />첫 번째 복을 걸어 주세요!</div>
+    </section>
+
+    <section class="board" id="board" hidden>
+      <div class="board-notes" id="boardNotes"></div>
+    </section>
+
+    <nav class="pager" id="pager">
+      <button id="prev" aria-label="이전">«</button>
+      <span id="pageNum">1 / 1</span>
+      <button id="next" aria-label="다음">»</button>
+    </nav>
+
+    <div class="actions" id="actions"></div>
+  </div>
+
+  <!-- 작성 -->
+  <dialog id="dlgWrite" class="sheet">
+    <div class="sheet-head">
+      <h2>새해 복 걸어주기</h2>
+      <button class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="step">① 걸어 줄 장식을 골라요</p>
+      <div class="item-grid" id="itemGrid"></div>
+
+      <p class="step">② 편지를 써요 <small>(글이나 손글씨 중 하나 이상)</small></p>
+      <div class="paper-row" id="paperRow"></div>
+
+      <div class="letter-paper" id="composePaper">
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-tab="text" role="tab">✏️ 글로 쓰기</button>
+          <button class="tab" data-tab="draw" role="tab">🖌 손글씨</button>
+        </div>
+        <div class="pane" id="paneText">
+          <textarea id="txt" maxlength="500" rows="6" placeholder="새해 인사를 적어 주세요 (최대 500자)"></textarea>
+          <div class="pane-foot">
+            <div class="swatches" id="textColors"></div>
+            <span class="counter"><span id="txtCount">0</span>/500</span>
+          </div>
+        </div>
+        <div class="pane" id="paneDraw" hidden>
+          <canvas id="pad" width="720" height="540"></canvas>
+          <div class="pad-tools">
+            <div class="swatches" id="penColors"></div>
+            <label class="custom-color" title="직접 고르기">🎨<input type="color" id="penCustom" value="#222222" /></label>
+          </div>
+          <div class="pad-tools">
+            <div class="sizes" id="penSizes"></div>
+            <button class="tool" id="btnEraser" aria-pressed="false">🧽 지우개</button>
+            <button class="tool" id="btnUndo">↩ 되돌리기</button>
+            <button class="tool" id="btnClear">🗑 전부 지우기</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="step">③ 이름을 적어요</p>
+      <input id="nick" maxlength="10" placeholder="보내는 사람 (최대 10자)" autocomplete="off" />
+      <p class="hint" id="writeHint"></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary big" id="btnSend">복 걸기 🧧</button>
+    </div>
+  </dialog>
+
+  <!-- 읽기 -->
+  <dialog id="dlgRead" class="sheet">
+    <div class="sheet-head">
+      <h2 id="readTitle">새해 편지</h2>
+      <button class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="readBody"></div>
+    <div class="sheet-foot" id="readFoot"></div>
+  </dialog>
+
+  <!-- 로그인 필요 -->
+  <dialog id="dlgLogin" class="sheet small">
+    <div class="sheet-head">
+      <h2>로그인이 필요해요</h2>
+      <button class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body"><p>이 나무의 주인은 <b>로그인한 사람만</b> 복을 걸 수 있게 해 두었어요.</p></div>
+    <div class="sheet-foot"><button class="btn primary big" id="btnLoginWrite"><span class="g-icon">G</span> Google로 로그인</button></div>
+  </dialog>
+
+  <script type="module" src="js/tree.js"></script>
+</body>
+</html>
